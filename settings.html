@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>设置 · Haoo 工作台</title>
+    <link rel="icon" href="build/icon.png" />
+    <style>
+      :root {
+        --ink: #1a2340;
+        --ink-soft: #5b6684;
+        --line: rgba(120, 134, 178, 0.22);
+        --card: rgba(255, 255, 255, 0.62);
+        --card-strong: rgba(255, 255, 255, 0.82);
+        --accent: #4d63ff;
+        --accent2: #8b5cf6;
+        --danger: #d9465f;
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        font-family: 'Microsoft YaHei UI', 'Segoe UI', 'PingFang SC', system-ui, -apple-system, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(560px 420px at 8% -6%, rgba(96, 128, 255, 0.45), transparent 70%),
+          radial-gradient(520px 400px at 105% 12%, rgba(168, 108, 255, 0.42), transparent 70%),
+          radial-gradient(480px 380px at 50% 112%, rgba(96, 190, 255, 0.32), transparent 70%),
+          linear-gradient(160deg, #eef2ff 0%, #f5f1ff 55%, #ecf6ff 100%);
+        overflow-y: auto;
+        user-select: none;
+      }
+      .wrap {
+        max-width: 540px;
+        margin: 0 auto;
+        padding: 22px 20px 26px;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .logo {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        box-shadow: 0 10px 24px rgba(72, 84, 200, 0.32);
+        flex: none;
+      }
+      .brand {
+        flex: 1;
+        min-width: 0;
+      }
+      .brand h1 {
+        margin: 0;
+        font-size: 19px;
+        letter-spacing: 0.2px;
+        font-weight: 700;
+      }
+      .brand p {
+        margin: 3px 0 0;
+        font-size: 12.5px;
+        color: var(--ink-soft);
+      }
+      .lang {
+        flex: none;
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        background: var(--card);
+        -webkit-backdrop-filter: blur(18px) saturate(170%);
+        backdrop-filter: blur(18px) saturate(170%);
+        color: var(--ink);
+        font: inherit;
+        font-size: 12.5px;
+        padding: 7px 12px;
+        border-radius: 11px;
+        cursor: pointer;
+        box-shadow: 0 6px 16px rgba(40, 56, 130, 0.12);
+      }
+      .lang:hover {
+        background: var(--card-strong);
+      }
+
+      .card {
+        background: var(--card);
+        -webkit-backdrop-filter: blur(22px) saturate(175%);
+        backdrop-filter: blur(22px) saturate(175%);
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        border-radius: 20px;
+        box-shadow: 0 14px 40px rgba(46, 62, 140, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        padding: 6px 16px;
+        margin-bottom: 14px;
+      }
+      .card-title {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        padding: 12px 2px 4px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 2px;
+        border-top: 1px solid var(--line);
+      }
+      .row:first-of-type {
+        border-top: 0;
+      }
+      .row .meta {
+        flex: 1;
+        min-width: 0;
+      }
+      .row .t {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .row .d {
+        font-size: 12px;
+        color: var(--ink-soft);
+        margin-top: 3px;
+        line-height: 1.5;
+      }
+
+      /* 开关 */
+      .switch {
+        position: relative;
+        width: 46px;
+        height: 26px;
+        flex: none;
+        border-radius: 999px;
+        background: rgba(120, 132, 170, 0.32);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        transition: background 0.2s ease;
+        cursor: pointer;
+        padding: 0;
+      }
+      .switch::after {
+        content: '';
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 2px 6px rgba(30, 40, 90, 0.28);
+        transition: transform 0.2s ease;
+      }
+      .switch[aria-checked='true'] {
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        border-color: rgba(255, 255, 255, 0.35);
+      }
+      .switch[aria-checked='true']::after {
+        transform: translateX(20px);
+      }
+
+      .btn {
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 9px 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        background: var(--card-strong);
+        color: var(--ink);
+        cursor: pointer;
+        box-shadow: 0 6px 16px rgba(40, 56, 130, 0.1);
+        transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+        white-space: nowrap;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 9px 20px rgba(40, 56, 130, 0.16);
+      }
+      .btn:active {
+        transform: none;
+      }
+      .btn.primary {
+        background: linear-gradient(135deg, #3f6bff, #8b5cf6);
+        color: #fff;
+        border-color: transparent;
+        box-shadow: 0 8px 20px rgba(84, 92, 232, 0.34);
+      }
+      .btn.danger {
+        color: var(--danger);
+      }
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px 2px 14px;
+      }
+
+      .about-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 13px;
+        padding: 10px 2px;
+        border-top: 1px solid var(--line);
+        color: var(--ink-soft);
+      }
+      .about-line:first-of-type {
+        border-top: 0;
+      }
+      .about-line b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .link {
+        color: var(--accent);
+        cursor: pointer;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .link:hover {
+        text-decoration: underline;
+      }
+      .foot {
+        text-align: center;
+        font-size: 12px;
+        color: var(--ink-soft);
+        margin-top: 16px;
+        opacity: 0.9;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 22px;
+        transform: translate(-50%, 12px);
+        opacity: 0;
+        pointer-events: none;
+        padding: 9px 16px;
+        border-radius: 12px;
+        font-size: 13px;
+        color: #fff;
+        background: linear-gradient(135deg, #3f6bff, #8b5cf6);
+        box-shadow: 0 12px 28px rgba(60, 70, 190, 0.35);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        max-width: 88%;
+        text-align: center;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="top">
+        <img class="logo" src="build/icon.png" alt="Haoo" />
+        <div class="brand">
+          <h1 data-i18n="title">设置</h1>
+          <p data-i18n="subtitle">Haoo 工作台桌面客户端</p>
+        </div>
+        <button class="lang" id="langBtn" type="button">EN</button>
+      </div>
+
+      <section class="card">
+        <div class="card-title" data-i18n="secWindow">窗口与显示</div>
+        <div class="row">
+          <div class="meta">
+            <div class="t" data-i18n="fullscreen">全屏模式</div>
+            <div class="d" data-i18n="fullscreenDesc">快捷键 F11，或在页面右侧的悬浮按钮切换</div>
+          </div>
+          <button class="switch" id="swFullscreen" type="button" role="switch" aria-checked="false" aria-label="fullscreen"></button>
+        </div>
+        <div class="row">
+          <div class="meta">
+            <div class="t" data-i18n="remember">记住窗口大小与位置</div>
+            <div class="d" data-i18n="rememberDesc">关闭后每次启动都会使用默认窗口大小</div>
+          </div>
+          <button class="switch" id="swRemember" type="button" role="switch" aria-checked="true" aria-label="remember window"></button>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="btnMax" type="button" data-i18n="maximize">最大化 / 还原</button>
+          <button class="btn" id="btnReset" type="button" data-i18n="resetWindow">恢复默认窗口大小</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title" data-i18n="secData">数据与缓存</div>
+        <div class="row">
+          <div class="meta">
+            <div class="t" data-i18n="cache">清除缓存并重新加载</div>
+            <div class="d" data-i18n="cacheDesc">遇到页面显示异常或旧版本残留时使用，不会删除云端同步的数据</div>
+          </div>
+          <button class="btn primary" id="btnCache" type="button" data-i18n="cacheBtn">清除</button>
+        </div>
+        <div class="row">
+          <div class="meta">
+            <div class="t" data-i18n="dataDir">应用数据目录</div>
+            <div class="d" data-i18n="dataDirDesc">窗口位置、客户端设置与日志都保存在这里</div>
+          </div>
+          <button class="btn" id="btnDataDir" type="button" data-i18n="openBtn">打开</button>
+        </div>
+        <div class="row">
+          <div class="meta">
+            <div class="t" data-i18n="uninstall">卸载 Haoo 工作台</div>
+            <div class="d" data-i18n="uninstallDesc">打开独立卸载程序，同时保留「应用和功能」中的原生卸载方式</div>
+          </div>
+          <button class="btn danger" id="btnUninstall" type="button" data-i18n="uninstallBtn">卸载</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title" data-i18n="secAbout">关于</div>
+        <div class="about-line"><span data-i18n="version">版本</span><b id="ver">—</b></div>
+        <div class="about-line">
+          <span data-i18n="website">官网</span>
+          <a class="link" id="siteLink" href="https://hao0.ccwu.cc/app/">hao0.ccwu.cc</a>
+        </div>
+        <div class="about-line"><span data-i18n="author">开发者</span><b>Majinhao</b></div>
+        <div class="about-line"><span data-i18n="copyright">版权</span><b>© 2026 Hao</b></div>
+      </section>
+
+      <div class="foot" data-i18n="foot">按 Esc 关闭此窗口</div>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <script>
+      (function () {
+        var api = window.haooDesktop || null;
+        var I18N = {
+          zh: {
+            title: '设置',
+            subtitle: 'Haoo 工作台桌面客户端',
+            secWindow: '窗口与显示',
+            fullscreen: '全屏模式',
+            fullscreenDesc: '快捷键 F11，或在页面右侧的悬浮按钮切换',
+            remember: '记住窗口大小与位置',
+            rememberDesc: '关闭后每次启动都会使用默认窗口大小',
+            maximize: '最大化 / 还原',
+            resetWindow: '恢复默认窗口大小',
+            secData: '数据与缓存',
+            cache: '清除缓存并重新加载',
+            cacheDesc: '遇到页面显示异常或旧版本残留时使用，不会删除云端同步的数据',
+            cacheBtn: '清除',
+            dataDir: '应用数据目录',
+            dataDirDesc: '窗口位置、客户端设置与日志都保存在这里',
+            openBtn: '打开',
+            uninstall: '卸载 Haoo 工作台',
+            uninstallDesc: '打开独立卸载程序，同时保留「应用和功能」中的原生卸载方式',
+            uninstallBtn: '卸载',
+            secAbout: '关于',
+            version: '版本',
+            website: '官网',
+            author: '开发者',
+            copyright: '版权',
+            foot: '按 Esc 关闭此窗口',
+            langBtn: 'EN',
+            toastCache: '缓存已清除，正在重新加载…',
+            toastReset: '已恢复默认窗口大小',
+            toastRememberOff: '已关闭窗口记忆',
+            toastRememberOn: '已开启窗口记忆',
+            toastUninstallFail: '未找到卸载程序（开发模式下不可用）',
+            toastOpened: '已打开'
+          },
+          en: {
+            title: 'Settings',
+            subtitle: 'Haoo Workbench desktop client',
+            secWindow: 'Window & display',
+            fullscreen: 'Fullscreen mode',
+            fullscreenDesc: 'Press F11, or use the floating button on the right side of the page',
+            remember: 'Remember window size & position',
+            rememberDesc: 'When off, the default window size is used on every launch',
+            maximize: 'Maximize / Restore',
+            resetWindow: 'Reset window size',
+            secData: 'Data & cache',
+            cache: 'Clear cache and reload',
+            cacheDesc: 'Use when the page looks outdated or broken. Cloud-synced data is not deleted.',
+            cacheBtn: 'Clear',
+            dataDir: 'App data folder',
+            dataDirDesc: 'Window state, client settings and logs are stored here',
+            openBtn: 'Open',
+            uninstall: 'Uninstall Haoo Workbench',
+            uninstallDesc: 'Opens the standalone uninstaller. The native entry in Apps & features is kept.',
+            uninstallBtn: 'Uninstall',
+            secAbout: 'About',
+            version: 'Version',
+            website: 'Website',
+            author: 'Author',
+            copyright: 'Copyright',
+            foot: 'Press Esc to close this window',
+            langBtn: '中文',
+            toastCache: 'Cache cleared, reloading…',
+            toastReset: 'Window size reset',
+            toastRememberOff: 'Window memory disabled',
+            toastRememberOn: 'Window memory enabled',
+            toastUninstallFail: 'Uninstaller not found (unavailable in dev mode)',
+            toastOpened: 'Opened'
+          }
+        };
+        var lang = 'zh';
+        try {
+          lang = localStorage.getItem('haoo-settings-lang') === 'en' ? 'en' : 'zh';
+        } catch (e) {}
+
+        function $(id) {
+          return document.getElementById(id);
+        }
+        function t(key) {
+          return (I18N[lang] && I18N[lang][key]) || key;
+        }
+        var toastTimer = null;
+        function toast(msg) {
+          var el = $('toast');
+          el.textContent = msg;
+          el.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            el.classList.remove('show');
+          }, 2200);
+        }
+        function applyLang() {
+          document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+          var nodes = document.querySelectorAll('[data-i18n]');
+          for (var i = 0; i < nodes.length; i++) {
+            var k = nodes[i].getAttribute('data-i18n');
+            nodes[i].textContent = t(k);
+          }
+          $('langBtn').textContent = t('langBtn');
+          document.title = (lang === 'en' ? 'Settings' : '设置') + ' · Haoo 工作台';
+        }
+
+        // 开关
+        function setSwitch(el, on) {
+          el.setAttribute('aria-checked', on ? 'true' : 'false');
+        }
+        function isSwitchOn(el) {
+          return el.getAttribute('aria-checked') === 'true';
+        }
+
+        // 全屏
+        var swFs = $('swFullscreen');
+        swFs.addEventListener('click', function () {
+          if (!api) return;
+          api.setFullscreen(!isSwitchOn(swFs)).then(function (v) {
+            setSwitch(swFs, !!v);
+          });
+        });
+        if (api) {
+          api.isFullscreen().then(function (v) {
+            setSwitch(swFs, !!v);
+          });
+          api.onFullscreenChange(function (v) {
+            setSwitch(swFs, !!v);
+          });
+        }
+
+        // 记住窗口
+        var swRem = $('swRemember');
+        if (api) {
+          api.getSettings().then(function (s) {
+            setSwitch(swRem, s && s.rememberWindow !== false);
+          });
+        }
+        swRem.addEventListener('click', function () {
+          if (!api) return;
+          var next = !isSwitchOn(swRem);
+          setSwitch(swRem, next);
+          api.setSettings({ rememberWindow: next }).then(function () {
+            toast(next ? t('toastRememberOn') : t('toastRememberOff'));
+          });
+        });
+
+        // 按钮
+        $('btnMax').addEventListener('click', function () {
+          if (api) api.toggleMaximize();
+        });
+        $('btnReset').addEventListener('click', function () {
+          if (!api) return;
+          api.resetWindow().then(function () {
+            toast(t('toastReset'));
+          });
+        });
+        $('btnCache').addEventListener('click', function () {
+          if (!api) return;
+          api.clearCache().then(function () {
+            toast(t('toastCache'));
+          });
+        });
+        $('btnDataDir').addEventListener('click', function () {
+          if (api) api.openDataDir();
+        });
+        $('btnUninstall').addEventListener('click', function () {
+          if (!api) return;
+          api.uninstall().then(function (r) {
+            if (!r || !r.ok) toast(t('toastUninstallFail'));
+          });
+        });
+        $('siteLink').addEventListener('click', function (e) {
+          e.preventDefault();
+          if (api) api.openExternal('https://hao0.ccwu.cc/app/');
+        });
+
+        $('langBtn').addEventListener('click', function () {
+          lang = lang === 'zh' ? 'en' : 'zh';
+          try {
+            localStorage.setItem('haoo-settings-lang', lang);
+          } catch (e) {}
+          applyLang();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            window.close();
+          }
+        });
+
+        if (api) {
+          api.getVersion().then(function (v) {
+            $('ver').textContent = 'v' + v;
+          });
+        }
+
+        applyLang();
+      })();
+    </script>
+  </body>
+</html>
