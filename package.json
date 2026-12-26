@@ -1,0 +1,45 @@
+{
+  "name": "haoo-workbench",
+  "version": "1.0.0",
+  "description": "Haoo 工作台 —— 博客、Haoo AI 与学习计时器的 Windows 桌面应用",
+  "main": "main.js",
+  "private": true,
+  "author": "Majinhao",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win dir && tools\\InnoSetup6\\ISCC.exe installer.iss",
+    "dist:dir": "electron-builder --win dir"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.hao0.workbench",
+    "productName": "Haoo Workbench",
+    "copyright": "Copyright © 2026 Majinhao",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "settings.html",
+      "offline.html",
+      "build/icon.png"
+    ],
+    "asar": true,
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        "dir"
+      ],
+      "icon": "build/icon.ico"
+    }
+  }
+}
